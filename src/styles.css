@@ -106,3 +106,12 @@
 .seasonal-card-header{min-height:116px}
 #oniOverlay{margin-top:18px}
 @media(max-width:700px){.seasonal-card-header{min-height:0}}
+
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+header nav{flex-wrap:wrap;gap:16px}
+.upwelling-legend{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:20px;font-size:14px;color:#9bd7c3}
+.upwelling-legend span+span{color:#f3b76b}
+#upwellingChart{width:100%;height:auto;min-width:0}
+#upwellingChart circle:focus{outline:none;stroke:#fff6c5;stroke-width:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:1000px){header{height:auto;min-height:78px;flex-wrap:wrap;gap:16px;padding-top:16px;padding-bottom:16px}header .tag{display:none}header nav{flex-basis:100%;font-size:12px}header nav a:last-child{display:inline}}

@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore an illustrative underwater kelp ecosystem through time. A SYN 100 research prototype."><title>Below the Surface | La Jolla</title><link rel="stylesheet" href="src/styles.css"></head><body>
-<header><a class="brand" href="#">Below the <span>Surface.</span></a><nav><a href="#explore">EXPLORE</a><a href="#relationships">RELATIONSHIPS</a><a href="#methods">THE RESEARCH</a></nav><span class="tag">SYN 100 · LA JOLLA</span></header>
+<header><a class="brand" href="#">Below the <span>Surface.</span></a><nav><a href="#explore">EXPLORE</a><a href="#relationships">RELATIONSHIPS</a><a href="#seasonalPlots">SEASONAL &amp; EL NIÑO</a><a href="#upwelling">UPWELLING</a><a href="#methods">THE RESEARCH</a></nav><span class="tag">SYN 100 · LA JOLLA</span></header>
 <div class="intro"><div><div class="eyebrow">An underwater journey through time · 1995–2025</div><h1>A changing ocean.<br><em>A living forest.</em></h1></div><p>Move through the years. Watch a kelp forest change, feel the water warm and cool, and follow currents rising from below.</p></div>
 <div class="notice" id="notice" role="status">Loading project CSV observations...</div>
 <main><div id="explore" class="scene-wrap"><canvas id="ocean" aria-label="Illustrative underwater kelp scene controlled by the selected quarter" role="img"></canvas><div class="overlay"><div class="eyebrow">La Jolla Kelp Canopy Over Time</div><h2 id="sceneDate">Loading date...</h2><p><br>Drag the timeline to explore their changes.</p></div><div class="scene-meta">LA JOLLA, CALIFORNIA<br><br>ILLUSTRATED CROSS-SECTION</div><div class="scene-caption">Kelp extent represents canopy area. Plant height, currents, and water effects are illustrative.</div><div class="layer-controls"><label><input id="tempFx" type="checkbox" checked> Temperature</label><label><input id="upFx" type="checkbox" checked> Upwelling</label><label><input id="motion" type="checkbox" checked> Motion</label></div></div>
@@ -47,9 +47,62 @@
     <p class="data-note">1996 Q1 remains included as a reported zero pending team review of its conflicting source flag; it is not a confirmed kelp absence.</p>
   </div>
 </section>
+<section class="content" id="seasonalPlots" aria-labelledby="seasonalHeading">
+  <div class="section-head"><div><h2 id="seasonalHeading">Does the temperature&ndash;kelp relationship vary by season?</h2>
+  <p class="sub">Each dot is one year for that season, pairing the same-quarter local surface temperature anomaly (&deg;C) with the kelp canopy area anomaly (km&sup2;). Zero means the average for that season. All four plots share the same axes and ticks; dashed lines show each season's overall fitted trend.</p>
+  <p class="chart-help">Hover, tap, or focus a point for details. Tap or press Enter to select its quarter on the timeline. Only paired observations are shown; missing measurements are not replaced by zeros.</p></div></div>
+  <div class="seasonal-grid">
+<article class="chartbox seasonal-card" aria-labelledby="seasonalTitle1">
+    <div class="seasonal-card-header"><h3 id="seasonalTitle1">Winter (Jan&ndash;Mar)</h3>
+    <p id="seasonalStats1" class="seasonal-stats" role="status">Loading paired years...</p>
+
+    </div>
+    <svg id="seasonalPlot1" role="group" aria-label="Winter temperature and kelp observations; focus a point for details" viewBox="0 0 400 360"></svg>
+    <p id="seasonalDetails1" class="selection-detail" role="status">Hover, tap, or focus a dot to see its year and both anomaly values.</p>
+  </article>
+<article class="chartbox seasonal-card" aria-labelledby="seasonalTitle2">
+    <div class="seasonal-card-header"><h3 id="seasonalTitle2">Spring (Apr&ndash;Jun)</h3>
+    <p id="seasonalStats2" class="seasonal-stats" role="status">Loading paired years...</p>
+
+    </div>
+    <svg id="seasonalPlot2" role="group" aria-label="Spring temperature and kelp observations; focus a point for details" viewBox="0 0 400 360"></svg>
+    <p id="seasonalDetails2" class="selection-detail" role="status">Hover, tap, or focus a dot to see its year and both anomaly values.</p>
+  </article>
+<article class="chartbox seasonal-card" aria-labelledby="seasonalTitle3">
+    <div class="seasonal-card-header"><h3 id="seasonalTitle3">Summer (Jul&ndash;Sep)</h3>
+    <p id="seasonalStats3" class="seasonal-stats" role="status">Loading paired years...</p>
+
+    </div>
+    <svg id="seasonalPlot3" role="group" aria-label="Summer temperature and kelp observations; focus a point for details" viewBox="0 0 400 360"></svg>
+    <p id="seasonalDetails3" class="selection-detail" role="status">Hover, tap, or focus a dot to see its year and both anomaly values.</p>
+  </article>
+<article class="chartbox seasonal-card" aria-labelledby="seasonalTitle4">
+    <div class="seasonal-card-header"><h3 id="seasonalTitle4">Fall (Oct&ndash;Dec)</h3>
+    <p id="seasonalStats4" class="seasonal-stats" role="status">Loading paired years...</p>
+    <div class="oni-controls"><label><input id="highlightOni" type="checkbox" checked disabled> Highlight El Ni&ntilde;o-like falls</label></div>
+    </div>
+    <svg id="seasonalPlot4" role="group" aria-label="Fall temperature and kelp observations; focus a point for details" viewBox="0 0 400 360"></svg>
+    <p id="seasonalDetails4" class="selection-detail" role="status">Hover, tap, or focus a dot to see its year and both anomaly values.</p>
+    <div id="oniOverlay" hidden>
+      <div class="seasonal-legend"><span><i class="oni-diamond"></i>El Ni&ntilde;o-like falls (OND ONI &ge; +0.5 &deg;C)</span><span><i class="oni-dot"></i>Below the cutoff</span><span><i class="oni-unknown"></i>ONI unavailable (not assigned to either subgroup)</span></div>
+      <p class="chart-help">Below the cutoff includes neutral and La Ni&ntilde;a-like conditions. ONI describes the tropical Pacific; the x-axis describes local La Jolla temperature.</p>
+      <p id="fallGroupStats" class="correlation-numbers" role="status"></p>
+      <p id="fallOverlayCaption" class="chart-help"></p>
+    </div>
+
+  </article>
+  </div>
+  <p id="seasonalCaption" class="chart-help"></p>
+  <p class="data-note">The ONI overlay measures conditions in the tropical Pacific, while each plot's x-axis measures local La Jolla surface temperature. A single OND threshold is an exploratory grouping, not an official El Ni&ntilde;o episode classification. These associations do not establish cause.</p>
+  <p id="oniStatus" class="chart-help" role="status">Loading the local OND ONI table...</p>
+  <p class="chart-help">ONI source: <a class="source-link" href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/" target="_blank" rel="noopener">NOAA CPC historical ONI v6 table</a>, October&ndash;December, 1995&ndash;2025. <a class="source-link" href="data/oni_ond_v6.csv">Local CSV</a> &middot; <a class="source-link" href="data/oni_ond_v6.README.md">Source and threshold notes</a>.</p>
+</section>
+<section class="content" id="upwelling" aria-labelledby="upwellingTitle">
+<div class="section-head"><div><h2 id="upwellingTitle">Upwelling through time</h2><p class="sub">Quarterly coastal upwelling transport index (CUTI), 1995–2025. The average shows water transport; the anomaly shows the difference from the seasonal average. Positive anomalies mean stronger upwelling than usual for that season. Values are in m²/s.</p></div></div>
+<div class="chartbox"><div class="upwelling-legend"><span>● Quarterly average</span><span>● Seasonal anomaly</span></div><svg id="upwellingChart" viewBox="0 0 960 400" role="img" aria-label="Quarterly upwelling average and seasonal anomaly from 1995 through 2025"></svg><p class="chart-help">Hover or focus a point for its quarter and value. Both series use the same units and axis.</p><p id="upwellingStatus" class="selection-detail" role="status">Loading upwelling observations...</p><p class="data-note">This panel preserves the rounded values supplied in the team's uploaded upwelling graphs. The linked explorer above continues to use its original project CSVs.</p></div></section>
 <section class="content" id="methods"><h2>About the project data</h2>
   <p class="sub">This explorer loads the project's kelp, surface temperature, and regional upwelling CSVs for 1995 through 2025. The underwater scene is an illustration, not a geographical map or ecosystem simulation.</p>
   <p class="sub">Surface temperature anomalies use the source seasonal baseline. Scatterplots compare kelp and regional upwelling with their same-season averages across the loaded record. Missing observations are excluded from paired calculations without shifting the calendar.</p>
   <p class="data-note">1995 Q4 kelp is missing. The source flags 1996 Q1 as blank despite its reported zero and cloud-free cells; that zero remains in calculations pending a team decision.</p>
   <p id="loadStatus" role="status">Loading project data...</p></section></main><footer><span>Below the Surface. · A SYN 100 project</span><span>La Jolla · 1995–2025 · Research in progress</span></footer>
-<script src="src/main.js" defer></script></body></html>
+<script src="src/main.js" defer></script><script src="src/upwelling.js" defer></script></body></html>

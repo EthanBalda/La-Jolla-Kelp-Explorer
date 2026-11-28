@@ -36,11 +36,11 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
-main{max-width:980px;margin:0 auto;padding:24px 16px 40px}
+main{width:100%;max-width:none;margin:0;padding:24px 16px 40px}
 h1{font-size:1.35rem;margin:0 0 6px;font-weight:650;letter-spacing:-0.01em}
 .sub{margin:0 0 18px;color:var(--ink2);font-size:.95rem;max-width:72ch}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
-.top{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:start}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:720px){.top{grid-template-columns:1fr}}
 .scene{border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--water1)}
 .scene svg{display:block;width:100%;height:auto}
@@ -97,6 +97,11 @@ tr.cur td{background:color-mix(in srgb, var(--grid) 55%, transparent);font-weigh
 .tablewrap{overflow-x:auto}
 .notes{font-size:.85rem;color:var(--ink2);margin-top:16px;padding-left:18px}
 .notes li{margin-bottom:5px}
+/* Use the full embedded page width for the forest and its charts. */
+.top > *, .viz > *{min-width:0}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.readout .badge,.readout #why{grid-column:1/-1}
+@media(max-width:720px){.readout{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
